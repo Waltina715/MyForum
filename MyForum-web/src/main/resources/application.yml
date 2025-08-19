@@ -1,0 +1,128 @@
+server:
+  port: 8080
+  servlet:
+    session:
+      #session过期时间 60M 一个小时
+      timeout: PT60M
+spring:
+#  mvc:
+#    favicon:
+#      #处理favicon
+#      enable: false
+    #错误页处理(这个已经废弃了)
+    #throw-exception-if-no-handler-found: true
+#  web:
+#    resources:
+#      add-mappings:false
+
+#  datasource:
+#    #数据库配置
+#    url: jdbc:mysql://127.0.0.1:3306/easybbs?serverTimezone
+#    username: root
+#    password: root
+#    driver-class-name: com.mysql.cj.jdbc.Driver
+#    hikari:
+#      pool-name: HikariCPDatasource
+#      minimum-idle: 5
+#      idle-timeout: 180000
+#      maximum-pool-size: 10
+#      auto-commit: true
+#      max-lifetime: 1800000
+#      connection-timeout: 30000
+#      connection-test-query: SELECT 1
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: 123456
+      database: 3
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+          max-wait: 100ms
+          min-idle: 0
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/my_forum?useUnicode=true&characterEncoding=utf8&autoReconnect=true&allowMultiQueries=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 123456
+
+  mail:
+    #发送邮件配置相关
+    # 配置邮件服务器的地址
+    host: smtp.qq.com
+    # 配置邮件服务器的端口（465或587）
+    port: 465
+    # 配置用户的账号
+    username: 2635470700@qq.com
+    # 配置用户的密码
+    password: tpcxwmgbmmfzecfc
+    # 配置默认编码
+    default-encoding: UTF-8
+    properties:
+      mail:
+        smtp:
+          ssl:
+#          socketFactory:
+#            # SSL 连接配置
+#            class:javax.net.ssl.SSLSocketFactory
+            enable: true
+            required: true
+        # 开启 debug，这样方便开发者查看邮件发送日志
+        debug: true
+
+
+admin:
+  #配置管理员账号密码
+  account: admin
+  password: admin123
+
+  #超级管理员id
+  emails: test@qq.com,test2@qq.com
+
+
+
+project:
+  #项目目录
+  folder: E:\JavaProject\MyForum
+log:
+  root:
+    #日志级别配置
+    level: info
+inner:
+  api:
+    #内部接口相关
+    appKey: easybbs
+    appSecret: easybbs_key
+web:
+  api:
+    #web端接口地址
+    url: http://localhost:7070/api/innerApi/refresSysSetting
+#是否是开发环境
+isDev: false
+
+
+
+langchain4j:
+    open-ai:
+      chat-model:
+        base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+        api-key: ${API-KEY}
+        model-name: deepseek-v3
+        log-requests: true #请求消息日志
+        log-responses: true #响应消息日志
+
+      streaming-chat-model: #流式模型配置
+        base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+        api-key: ${API-KEY}
+        model-name: deepseek-v3
+        log-requests: true
+        log-responses: true
+
+logging:
+  level:
+    dev.langchain4j: debug
+
